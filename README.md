@@ -16,6 +16,8 @@ BepInEx plugins for **Koikatsu (KK)** and **Koikatsu Sunshine (KKS)**. Every plu
 | [**KKUTS Clothes Redirect / KKUTSclothes Compat**](KKUTSClothesRedirect/README.md) | KKS / KK | Everywhere | *Optional fix.* Makes KKUTS outfits look the same when they move between KK and KKS, without editing cards. | 1.0.0 / 1.1.0 |
 | [**KKPE Canine Link**](KKPECanineLink/README.md) | KK, KKS | CharaStudio | *Optional fix.* Keeps fangs on the teeth when the mouth is edited with KKPE blendshapes or Timeline. | 1.0.1 |
 | [**EditFangs Head Fix**](EditFangsHeadFix/README.md) | KK, KKS | Outside the maker | *Optional fix.* Stops EditFangs from stretching and twisting fangs on modded heads. | 1.0.2 |
+| [**Eyelid Stack Fix**](EyelidStackFix/README.md) | KK, KKS | Everywhere | *Optional fix.* Stops eyelids from closing too far, and skin from showing through the eyeline, when MMDD, KKPE or Timeline mix several eye shapes. | 1.1.0 (KK not tested in game) |
+| [**Special Eye Hitch Fix**](SpecialEyeHitchFix/README.md) | KK, KKS | Everywhere | *Optional fix.* Removes the freeze when a character switches to a special eye such as はぅ (> <), for example during an MMDD motion. | 1.0.0 (KK not tested in game) |
 
 The *optional fixes* only matter if you run into the specific problem each one describes. The other plugins do not need them.
 
@@ -63,6 +65,8 @@ The output goes to `bin/`. `sh build/package.sh <KK folder> <KKS folder> [KK Cha
 | [**KKUTS Clothes Redirect／KKUTSclothes Compat**](KKUTSClothesRedirect/README.md#中文說明) | KKS／KK | 全部 | **選用修正。** 讓使用 KKUTS 的服裝在 KK 和 KKS 之間搬移後看起來一樣，不必修改卡片。 | 1.0.0／1.1.0 |
 | [**KKPE Canine Link**](KKPECanineLink/README.md#中文說明) | KK、KKS | CharaStudio | **選用修正。** 用 KKPE 的 blendshape 或 Timeline 編輯嘴型時，讓八重齒緊貼牙齒。 | 1.0.1 |
 | [**EditFangs Head Fix**](EditFangsHeadFix/README.md#中文說明) | KK、KKS | maker 以外 | **選用修正。** 避免 EditFangs 把移植頭模的八重齒拉長扭曲。 | 1.0.2 |
+| [**Eyelid Stack Fix**](EyelidStackFix/README.md#中文說明) | KK、KKS | 全部 | **選用修正。** MMDD、KKPE 或 Timeline 混合多個眼部形狀時，避免眼皮壓得太低和皮膚穿出眼線。 | 1.1.0（KK 尚未實測） |
+| [**Special Eye Hitch Fix**](SpecialEyeHitchFix/README.md#中文說明) | KK、KKS | 全部 | **選用修正。** 消除切換到 はぅ（> <）等特殊眼型時的卡頓，例如播放 MMDD 動作時。 | 1.0.0（KK 尚未實測） |
 
 這些**選用修正**只有在遇到它們各自說明的問題時才需要，其他插件不依賴它們。
 
@@ -84,5 +88,7 @@ The output goes to `bin/`. `sh build/package.sh <KK folder> <KKS folder> [KK Cha
 - [**KKUTS Clothes Redirect／KKUTSclothes Compat**](KKUTSClothesRedirect/README.md#日本語の概要)（任意の修正）：KKUTS の服を KK と KKS の間で移しても同じ見た目にする。
 - [**KKPE Canine Link**](KKPECanineLink/README.md#日本語の概要)：**任意の修正。** KKPE のブレンドシェイプや Timeline で口を編集するとき、八重歯を歯に合わせます。
 - [**EditFangs Head Fix**](EditFangsHeadFix/README.md#日本語の概要)：**任意の修正。** MOD の頭で EditFangs が八重歯を崩す問題を防ぎます。
+- [**Eyelid Stack Fix**](EyelidStackFix/README.md#日本語の概要)：**任意の修正。** MMDD・KKPE・Timeline で目のシェイプが重なったとき、まぶたの閉じすぎと肌の突き抜けを防ぎます（KK は未確認）。
+- [**Special Eye Hitch Fix**](SpecialEyeHitchFix/README.md#日本語の概要)：**任意の修正。** はぅ などの特殊な目に切り替わるときの一瞬のフリーズをなくします（KK は未確認）。
 
 ダウンロードは [Releases](https://github.com/Jotorola-scv/KK-KKS-Plugin-Pack/releases) から。不具合や感想は [Issues](https://github.com/Jotorola-scv/KK-KKS-Plugin-Pack/issues) へどうぞ。

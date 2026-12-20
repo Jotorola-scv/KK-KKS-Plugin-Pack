@@ -10,6 +10,8 @@
 #   sh build/build.sh KKUTSClothesRedirect KK  "D:/Games/Koikatsu"           -> bin/KK_KKUTSClothesCompat.dll
 #   sh build/build.sh KKPECanineLink       KK  "D:/Games/Koikatsu"           -> bin/KK_KKPECanineLink.dll
 #   sh build/build.sh EditFangsHeadFix     KKS "D:/Games/Koikatsu Sunshine"  -> bin/KKS_EditFangsHeadFix.dll
+#   sh build/build.sh EyelidStackFix       KKS "D:/Games/Koikatsu Sunshine"  -> bin/KKS_EyelidStackFix.dll
+#   sh build/build.sh SpecialEyeHitchFix   KK  "D:/Games/Koikatsu"           -> bin/KK_SpecialEyeHitchFix.dll
 #
 # The plugins that a project talks to must be installed in that game folder (see each plugin's README).
 # PseudoMakerExtras also references Single Side Clothes: bin/<KK|KKS>_SingleSideClothes.dll is used when it has been
@@ -94,8 +96,14 @@ EditFangsHeadFix)
     # EditFangs is reached through reflection, so it is not needed to compile.
     set -- "$@" "-r:$G/BepInEx/core/0Harmony.dll"
     SRC="$ROOT/EditFangsHeadFix/EditFangsHeadFix.cs" ;;
+EyelidStackFix)
+    set -- "$@" "-r:$G/BepInEx/core/0Harmony.dll" "$ROOT/EyelidStackFix/LidMath.cs"
+    SRC="$ROOT/EyelidStackFix/EyelidStackFix.cs" ;;
+SpecialEyeHitchFix)
+    set -- "$@" "-r:$G/BepInEx/core/0Harmony.dll"
+    SRC="$ROOT/SpecialEyeHitchFix/SpecialEyeHitchFix.cs" ;;
 *)
-    echo "unknown plugin: $PLUGIN (SingleSideClothes, PseudoMakerExtras, ShaderSwapperNullFix, KKUTSClothesRedirect, KKPECanineLink, EditFangsHeadFix)"; exit 1 ;;
+    echo "unknown plugin: $PLUGIN (SingleSideClothes, PseudoMakerExtras, ShaderSwapperNullFix, KKUTSClothesRedirect, KKPECanineLink, EditFangsHeadFix, EyelidStackFix, SpecialEyeHitchFix)"; exit 1 ;;
 esac
 
 mkdir -p "$ROOT/bin"
