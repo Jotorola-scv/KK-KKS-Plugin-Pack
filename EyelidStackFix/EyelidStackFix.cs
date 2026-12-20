@@ -28,7 +28,7 @@ namespace EyelidStackFix
     {
         public const string GUID = "jotorola.eyelidstackfix";
         public const string PluginName = "Eyelid Stack Fix";
-        public const string Version = "1.1.0";
+        public const string Version = "1.1.1";
 
         internal static ConfigEntry<bool> Enabled;
         internal static ConfigEntry<float> MaxClosure;
@@ -111,29 +111,32 @@ namespace EyelidStackFix
         private static void Apply(Head h)
         {
             int n = 0;
-            float sum = 0f, max = 0f;
+            float sum = 0f, max = 0f;   // shapes that move the eye area, as they are finally shown
             for (int i = 0; i < h.Candidates.Length; i++)
             {
                 int s = h.Candidates[i];
                 float weight = h.Face.GetBlendShapeWeight(s);
                 if (weight <= 0.01f) continue;
                 if (!h.Known[s]) Measure(h, s);
-                if (h.Moves[s])
+                if (h.C0[s] == 0f && h.C1[s] == 0f)
                 {
-                    sum += weight;
-                    if (weight > max) max = weight;
+                    if (h.Moves[s]) Add(weight, ref sum, ref max);
+                    continue;
                 }
-                if (h.C0[s] == 0f && h.C1[s] == 0f) continue;
                 if (n == active.Length) Grow();
                 active[n] = s; w[n] = weight * 0.01f; c0[n] = h.C0[s]; c1[n] = h.C1[s];
                 n++;
             }
+            bool scaled = n >= 2 && StackRule.Solve(w, c0, c1, scale, n, EyelidStackFixPlugin.MaxClosure.Value);
+            // Counted after scaling: a wink scaled away by a full blink leaves a single shape, which needs no push.
+            for (int i = 0; i < n; i++)
+                if (h.Moves[active[i]]) Add(w[i] * 100f * (scaled ? Mathf.Min(scale[i], 1f) : 1f), ref sum, ref max);
             // Fades in over the first 10% of a second shape, so the eyeline never jumps.
             float mix = EyelidStackFixPlugin.PushAlways.Value ? 1f : Mathf.Clamp01((sum - max) / 10f);
             float push = EyelidStackFixPlugin.PushAmount.Value * mix;
             if (push > 0f || h.Pushed) Push(h, push);
 
-            if (n < 2 || !StackRule.Solve(w, c0, c1, scale, n, EyelidStackFixPlugin.MaxClosure.Value)) return;
+            if (!scaled) return;
             for (int i = 0; i < n; i++)
             {
                 if (scale[i] >= 1f) continue;
@@ -146,6 +149,12 @@ namespace EyelidStackFix
                     if (ow > 0f) h.Others[o].SetBlendShapeWeight(s, ow * scale[i]);
                 }
             }
+        }
+
+        private static void Add(float weight, ref float sum, ref float max)
+        {
+            sum += weight;
+            if (weight > max) max = weight;
         }
 
         private const string PushName = "jotorola_eyeline_push";

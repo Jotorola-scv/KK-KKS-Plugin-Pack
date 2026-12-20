@@ -24,7 +24,8 @@ Put `KK_SpecialEyeHitchFix.dll` (Koikatsu / Koikatsu Party) or `KKS_SpecialEyeHi
 ## Testing
 
 - **KKS CharaStudio:** measured in one large scene by moving an MMDD motion to a はぅ frame, twice with and twice without the fix. The next frame took 989.8 and 994.4 ms before, 24.3 and 24.2 ms after. Other frames took about 26 to 29 ms. The length of the freeze depends on the scene.
-- **KK:** the game code has the same call and the plugin compiles, but it is **not tested in game yet**. Feedback is welcome.
+- **KK CharaStudio:** measured in a scene with one character, by switching to はぅ twice with and twice without the fix. The next frame took 900.5 and 865.7 ms before, 9.2 and 6.4 ms after. The memory option of IllusionFixes described below was turned off for this test.
+- Not checked in the maker and main game.
 
 If you use IllusionFixes, its *Resource Unload Optimizations* can already skip this cleanup while enough memory is free. The freeze appears when it lets the cleanup through, for example when less than about 30% of the virtual memory (RAM plus page file) is free.
 
@@ -48,7 +49,7 @@ If you use IllusionFixes, its *Resource Unload Optimizations* can already skip t
 
 **安裝：** 把 `KK_SpecialEyeHitchFix.dll`（戀活）或 `KKS_SpecialEyeHitchFix.dll`（戀活 Sunshine）放進 `BepInEx/plugins`。下載在 [Releases](https://github.com/Jotorola-scv/KK-KKS-Plugin-Pack/releases)。需要 BepInEx 5。刪除 dll 即可解除安裝。
 
-**測試：** 在 KKS CharaStudio 的一個大型場景，把 MMDD 動作跳到 はぅ 的影格，修正前後各測兩次。下一幀的時間從 989.8 和 994.4 ms 降到 24.3 和 24.2 ms，其他影格約 26 到 29 ms。卡頓長度會隨場景而不同。KK 的遊戲程式碼有同樣的清理，插件也能編譯，但**尚未在遊戲內測試**，歡迎回報。
+**測試：** 在 KKS CharaStudio 的一個大型場景，把 MMDD 動作跳到 はぅ 的影格，修正前後各測兩次。下一幀的時間從 989.8 和 994.4 ms 降到 24.3 和 24.2 ms，其他影格約 26 到 29 ms。卡頓長度會隨場景而不同。在 KK CharaStudio 只有一個角色的場景，修正前後各切換兩次，下一幀從 900.5 和 865.7 ms 降到 9.2 和 6.4 ms，測試時關閉了下面提到的 IllusionFixes 記憶體選項。創角和本篇尚未確認。
 
 如果有裝 IllusionFixes，它的 *Resource Unload Optimizations* 在記憶體充足時本來就會略過這類清理。當它放行時才會卡，例如虛擬記憶體（實體記憶體加分頁檔）剩餘不到約 30%。
 
@@ -56,4 +57,4 @@ If you use IllusionFixes, its *Resource Unload Optimizations* can already skip t
 
 ## 日本語の概要
 
-**任意**：はぅ（> <）やなごみなどの特殊な目に切り替わる瞬間にゲームが固まる場合だけ必要です（KK / KKS）。ゲームは特殊な目に切り替えるたびに未使用リソースの解放処理を行い、大きなスタジオシーンでは約 1 秒止まることがあります。このプラグインはその 1 回の処理だけを省きます。シーン読み込みや着替えのときの解放処理はそのままです。`KK_SpecialEyeHitchFix.dll` または `KKS_SpecialEyeHitchFix.dll` を `BepInEx/plugins` に入れてください（[Releases](https://github.com/Jotorola-scv/KK-KKS-Plugin-Pack/releases)）。KKS の CharaStudio では約 990 ms から 24 ms になりました。KK はゲーム内未確認です。
+**任意**：はぅ（> <）やなごみなどの特殊な目に切り替わる瞬間にゲームが固まる場合だけ必要です（KK / KKS）。ゲームは特殊な目に切り替えるたびに未使用リソースの解放処理を行い、大きなスタジオシーンでは約 1 秒止まることがあります。このプラグインはその 1 回の処理だけを省きます。シーン読み込みや着替えのときの解放処理はそのままです。`KK_SpecialEyeHitchFix.dll` または `KKS_SpecialEyeHitchFix.dll` を `BepInEx/plugins` に入れてください（[Releases](https://github.com/Jotorola-scv/KK-KKS-Plugin-Pack/releases)）。CharaStudio で切り替え直後のフレームを計測したところ、KKS では約 990 ms から 24 ms、KK では約 880 ms から 8 ms になりました。
