@@ -18,6 +18,7 @@ BepInEx plugins for **Koikatsu (KK)** and **Koikatsu Sunshine (KKS)**. Every plu
 | [**EditFangs Head Fix**](EditFangsHeadFix/README.md) | KK, KKS | Outside the maker | *Optional fix.* Stops EditFangs from stretching and twisting fangs on modded heads. | 1.0.2 |
 | [**Eyelid Stack Fix**](EyelidStackFix/README.md) | KK, KKS | Everywhere | *Optional fix.* Stops eyelids from closing too far, and skin from showing through the eyeline, when MMDD, KKPE or Timeline mix several eye shapes. | 1.1.1 |
 | [**Special Eye Hitch Fix**](SpecialEyeHitchFix/README.md) | KK, KKS | Everywhere | *Optional fix.* Removes the freeze when a character switches to a special eye such as はぅ (> <), for example during an MMDD motion. | 1.0.0 |
+| [**Tongue Clip Fix**](TongueClipFix/README.md) | KK, KKS | Everywhere | *Optional fix.* Keeps the tongue from poking through the lower lip when MMDD, KKPE or Timeline mix several mouth shapes, or when the tongue is stuck out. | 1.2.0 (KK not tested in game) |
 
 The *optional fixes* only matter if you run into the specific problem each one describes. The other plugins do not need them.
 
@@ -67,6 +68,7 @@ The output goes to `bin/`. `sh build/package.sh <KK folder> <KKS folder> [KK Cha
 | [**EditFangs Head Fix**](EditFangsHeadFix/README.md#中文說明) | KK、KKS | maker 以外 | **選用修正。** 避免 EditFangs 把移植頭模的八重齒拉長扭曲。 | 1.0.2 |
 | [**Eyelid Stack Fix**](EyelidStackFix/README.md#中文說明) | KK、KKS | 全部 | **選用修正。** MMDD、KKPE 或 Timeline 混合多個眼部形狀時，避免眼皮壓得太低和皮膚穿出眼線。 | 1.1.1 |
 | [**Special Eye Hitch Fix**](SpecialEyeHitchFix/README.md#中文說明) | KK、KKS | 全部 | **選用修正。** 消除切換到 はぅ（> <）等特殊眼型時的卡頓，例如播放 MMDD 動作時。 | 1.0.0 |
+| [**Tongue Clip Fix**](TongueClipFix/README.md#中文說明) | KK、KKS | 全部 | **選用修正。** MMDD、KKPE 或 Timeline 混合多個嘴型，或伸舌頭時，避免舌頭穿出下唇。 | 1.2.0（KK 尚未實測） |
 
 這些**選用修正**只有在遇到它們各自說明的問題時才需要，其他插件不依賴它們。
 
@@ -90,5 +92,6 @@ The output goes to `bin/`. `sh build/package.sh <KK folder> <KKS folder> [KK Cha
 - [**EditFangs Head Fix**](EditFangsHeadFix/README.md#日本語の概要)：**任意の修正。** MOD の頭で EditFangs が八重歯を崩す問題を防ぎます。
 - [**Eyelid Stack Fix**](EyelidStackFix/README.md#日本語の概要)：**任意の修正。** MMDD・KKPE・Timeline で目のシェイプが重なったとき、まぶたの閉じすぎと肌の突き抜けを防ぎます。
 - [**Special Eye Hitch Fix**](SpecialEyeHitchFix/README.md#日本語の概要)：**任意の修正。** はぅ などの特殊な目に切り替わるときの一瞬のフリーズをなくします。
+- [**Tongue Clip Fix**](TongueClipFix/README.md#日本語の概要)：**任意の修正。** 口のシェイプが重なったときや舌を出すときに、舌が下唇を突き抜けるのを防ぎます（KK は未確認）。
 
 ダウンロードは [Releases](https://github.com/Jotorola-scv/KK-KKS-Plugin-Pack/releases) から。不具合や感想は [Issues](https://github.com/Jotorola-scv/KK-KKS-Plugin-Pack/issues) へどうぞ。

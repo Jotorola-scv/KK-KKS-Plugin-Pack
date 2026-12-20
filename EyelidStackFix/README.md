@@ -45,7 +45,7 @@ Put `KK_EyelidStackFix.dll` (Koikatsu / Koikatsu Party) or `KKS_EyelidStackFix.d
 
 ## Testing
 
-- **KKS CharaStudio:** both fixes checked with 1.1.0 on an MMDD motion at the frames in the image. 1.1.1 is not checked in KKS yet.
+- **KKS CharaStudio:** both fixes checked with 1.1.0 on an MMDD motion at the frames in the image. 1.1.1 checked with stacked KKPE shapes (wink, blink and angry eye) on the same head mod.
 - **KK CharaStudio:** 1.1.1 checked on one head with stacked KKPE shapes (wink, blink and angry eye), with the plugin on and off.
 - Not checked during continuous playback, or in the maker and main game.
 - **Offline, on KKS head meshes:** in a sample of 79 heads, a wink plus a blink left 22.3% of the eyeline covered by skin without the plugin and 9.4% with it, the same as a blink alone on those heads. A few heads (up to 4 of 79) got slightly worse with a smile plus a blink. These numbers are for the closure limit only, without the forward push.
@@ -82,10 +82,10 @@ Put `KK_EyelidStackFix.dll` (Koikatsu / Koikatsu Party) or `KKS_EyelidStackFix.d
 
 **限制：** 單獨 wink 或眨眼就會穿模的頭，閉合上限修不好，可以試試 *Always push*。完全閉眼再疊強烈的怒眼時，眼線前推可能在特寫露出很細的一條線，在意的話把 *Forward push* 設為 0。不處理嘴巴和眉毛。
 
-**測試：** KKS CharaStudio 已用 1.1.0 在 MMDD 動作的對比圖影格確認兩個修正都有效，1.1.1 尚未在 KKS 確認。KK CharaStudio 已用 1.1.1 在一顆頭上疊加 KKPE 的 wink、眨眼和怒眼，開關插件對照確認。連續播放、創角和本篇尚未確認。離線抽測 79 顆 KKS 頭模：wink 加眨眼時，眼線被皮膚蓋住的比例從 22.3% 降到 9.4%，和這些頭單獨眨眼時相同；笑眼加眨眼時，最多有 4 顆略微變差。這些數字只計算閉合上限，不含眼線前推。
+**測試：** KKS CharaStudio 已用 1.1.0 在 MMDD 動作的對比圖影格確認兩個修正都有效，1.1.1 也在同一個頭模上用疊加的 KKPE wink、眨眼和怒眼確認。KK CharaStudio 已用 1.1.1 在一顆頭上疊加 KKPE 的 wink、眨眼和怒眼，開關插件對照確認。連續播放、創角和本篇尚未確認。離線抽測 79 顆 KKS 頭模：wink 加眨眼時，眼線被皮膚蓋住的比例從 22.3% 降到 9.4%，和這些頭單獨眨眼時相同；笑眼加眨眼時，最多有 4 顆略微變差。這些數字只計算閉合上限，不含眼線前推。
 
 ---
 
 ## 日本語の概要
 
-**任意**：MMD モーション、KKPE、Timeline の表情で、まぶたが閉じすぎたり、肌がアイラインを突き抜けたりする場合だけ必要です（KK / KKS）。MMDD・KKPE・Timeline は目のシェイプをそのまま足し合わせるため、合計が 100% を超えることがあります。このプラグインは両目の閉じ具合を毎フレーム合計し、100% を超えた分だけ縮小します。複数のシェイプが混ざっている間は、アイラインを 0.6 mm 前に出します。カードやシーンには何も保存しません。`KK_EyelidStackFix.dll` または `KKS_EyelidStackFix.dll` を `BepInEx/plugins` に入れてください（[Releases](https://github.com/Jotorola-scv/KK-KKS-Plugin-Pack/releases)）。KKS（1.1.0）と KK（1.1.1）の CharaStudio で確認済みです。
+**任意**：MMD モーション、KKPE、Timeline の表情で、まぶたが閉じすぎたり、肌がアイラインを突き抜けたりする場合だけ必要です（KK / KKS）。MMDD・KKPE・Timeline は目のシェイプをそのまま足し合わせるため、合計が 100% を超えることがあります。このプラグインは両目の閉じ具合を毎フレーム合計し、100% を超えた分だけ縮小します。複数のシェイプが混ざっている間は、アイラインを 0.6 mm 前に出します。カードやシーンには何も保存しません。`KK_EyelidStackFix.dll` または `KKS_EyelidStackFix.dll` を `BepInEx/plugins` に入れてください（[Releases](https://github.com/Jotorola-scv/KK-KKS-Plugin-Pack/releases)）。KKS と KK の CharaStudio で確認済みです。

@@ -13,6 +13,7 @@
 #   dist/KK_EditFangsHeadFix.dll       dist/KKS_EditFangsHeadFix.dll
 #   dist/KK_EyelidStackFix.dll         dist/KKS_EyelidStackFix.dll
 #   dist/KK_SpecialEyeHitchFix.dll     dist/KKS_SpecialEyeHitchFix.dll
+#   dist/KK_TongueClipFix.dll          dist/KKS_TongueClipFix.dll
 #
 # KKPE Canine Link and EditFangs Head Fix are released together: pack each game's two dlls by hand, without folders, as
 # KK_CanineLink.rar and KKS_CanineLink.rar.
@@ -30,7 +31,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 B="$ROOT/build/build.sh"
 
 # Single Side Clothes first: Pseudo Maker Extras references the freshly built dll.
-for P in SingleSideClothes ShaderSwapperNullFix KKUTSClothesRedirect KKPECanineLink EditFangsHeadFix EyelidStackFix SpecialEyeHitchFix; do
+for P in SingleSideClothes ShaderSwapperNullFix KKUTSClothesRedirect KKPECanineLink EditFangsHeadFix EyelidStackFix SpecialEyeHitchFix TongueClipFix; do
     sh "$B" "$P" KK "$KK_DIR"
     sh "$B" "$P" KKS "$KKS_DIR"
 done
